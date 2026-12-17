@@ -20,10 +20,21 @@ small{color:var(--mu);display:block}.low{color:var(--bad)}h3{color:var(--ac);mar
 #msg{position:sticky;top:env(safe-area-inset-top,0px);text-align:center;color:var(--bad);background:var(--bg);min-height:1.5em}
 #lb{display:none}.lbl{box-sizing:border-box;border:.2mm dashed #999;padding:1mm;text-align:center;font:bold 9px sans-serif;color:#000;overflow:hidden;break-inside:avoid;display:flex;flex-direction:column;justify-content:space-between}.lbl svg{width:100%;flex:1;min-height:0}.lbl small{color:#000;font-size:8px}
 @media print{body>*:not(#lb){display:none!important}body>#lb{display:flex!important;flex-wrap:wrap;gap:1mm;padding:3mm;background:#fff}@page{margin:0}}
-</style></head><body><main>
+:root[data-theme=light]{color-scheme:light;--bg:#F5F3EC;--card:#FFFFFF;--tx:#10213D;--mu:#55637D;--ac:#7A5C0A;--on:#FFFFFF;--ln:#DDD5BF;--bad:#B3261E}
+@media(prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;--bg:#F5F3EC;--card:#FFFFFF;--tx:#10213D;--mu:#55637D;--ac:#7A5C0A;--on:#FFFFFF;--ln:#DDD5BF;--bad:#B3261E}}
+#th{width:auto;margin:0 0 8px;padding:6px 10px;display:block}
+</style><script>
+function theme(t){try{if(t===undefined)t=localStorage.getItem('eg_theme')||'';else localStorage.setItem('eg_theme',t)}catch(e){t=t||''}
+var r=document.documentElement;if(t)r.setAttribute('data-theme',t);else r.removeAttribute('data-theme');
+var dark=t?t==='dark':!matchMedia('(prefers-color-scheme: light)').matches;document.querySelector('meta[name=theme-color]').content=dark?'#0B1F3A':'#F5F3EC';return t}
+theme();
+</script>
+</head><body><main>
 <header><b>الجمال</b><span>El-Gammal Men’s Fashion</span></header>
-<nav id="br"></nav><nav id="nav"></nav><div id="msg" role="status"></div><div id="v"></div>
+<select id="th" aria-label="المظهر"><option value="">📱 حسب الجهاز</option><option value="light">☀️ فاتح</option><option value="dark">🌙 غامق</option></select><nav id="br"></nav><nav id="nav"></nav><div id="msg" role="status"></div><div id="v"></div>
 </main><script>
+var th=document.getElementById('th');th.value=theme();th.onchange=function(){theme(th.value)};matchMedia('(prefers-color-scheme: light)').addEventListener('change',function(){theme()});
+</script><script>
 window.FB={ok:false,push:function(){},pushSet:function(){},start:function(){},stop:function(){},signIn:function(){return Promise.reject()},out:function(){},email:function(){return''},changePw:function(){return Promise.reject()},role:function(){return Promise.resolve(null)},seed:function(){},setStaff:function(){return Promise.reject()},reset:function(){return Promise.reject()},addStaff:function(){return Promise.reject()},msg:function(){},patch:function(){},uid:function(){return''},profile:function(){return Promise.reject()}};
 var BR={t:'فرع طامية',m:'منشأة الجمال'},br='t',S,D,role=null,tab='sell',cart=[],q='',cat='الكل',edit=null,last=null;
 function seed(){var a=[['قميص','قميص أوكسفورد','أبيض',['M','L','XL'],220,350,'رف A1'],['قميص','قميص كاروه','كحلي',['L','XL'],200,320,'رف A2'],['بنطلون','بنطلون جينز','أزرق',['32','34','36'],280,450,'رف B1'],['بنطلون','بنطلون قماش','أسود',['32','34'],250,400,'رف B2'],['تيشيرت','تيشيرت بولو','زيتي',['M','L','XL'],130,220,'ترابيزة العرض'],['جاكيت','جاكيت جلد','بني',['L','XL'],700,1100,'الشماعة الأمامية'],['إكسسوار','حزام جلد','أسود',['حر'],60,120,'فاترينة الكاشير']],r=[],n=1001;
